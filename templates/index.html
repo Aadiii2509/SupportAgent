@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Support Resolution Agent</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+
+<header class="hero">
+  <span class="chip">CrewAI · 4-Agent Pipeline · Live</span>
+  <h1>AI Support <span>Resolution Agent</span></h1>
+  <p>Type a customer message. Four agents will identify the issue, interpret policy,
+     recommend a resolution, and make the final <b>auto-resolve vs escalate</b> decision.</p>
+</header>
+
+<section class="card input-card">
+  <label for="msg" class="lbl">✉️ Customer message</label>
+  <textarea id="msg" rows="3" maxlength="2000"
+    placeholder="e.g. My order #A1023 arrived cracked and leaking. I'd like a refund or a replacement please."></textarea>
+  <div class="samples" id="samples">
+    {% for s in samples %}<button class="sample" data-msg="{{ s }}">{{ s[:52] }}…</button>{% endfor %}
+  </div>
+  <div class="actions">
+    <button id="go" class="btn-go">▶ Run the pipeline</button>
+    <span id="status" class="status"></span>
+  </div>
+  <div id="error" class="error" hidden></div>
+</section>
+
+<section id="pipeline" hidden>
+  <h2>Pipeline handoffs</h2>
+  <div class="steps" id="steps">
+    <div class="step" data-i="0"><div class="step-head"><span class="num n1">1</span><h4>Issue Identifier</h4><span class="spin"></span></div><pre class="out"></pre></div>
+    <div class="step" data-i="1"><div class="step-head"><span class="num n2">2</span><h4>Policy Interpreter</h4><span class="spin"></span></div><pre class="out"></pre></div>
+    <div class="step" data-i="2"><div class="step-head"><span class="num n3">3</span><h4>Resolution Strategist</h4><span class="spin"></span></div><pre class="out"></pre></div>
+    <div class="step" data-i="3"><div class="step-head"><span class="num n4">4</span><h4>Escalation Officer</h4><span class="spin"></span></div><pre class="out"></pre></div>
+  </div>
+</section>
+
+<section id="verdict" hidden>
+  <div class="card verdict-card">
+    <div class="verdict-top">
+      <span id="decision" class="decision"></span>
+      <div class="meta">
+        <span class="pill" id="rule"></span>
+        <span class="pill" id="route"></span>
+        <span class="pill" id="priority"></span>
+        <span class="pill" id="latency"></span>
+      </div>
+    </div>
+    <h3>Final decision (Escalation Officer)</h3>
+    <pre id="final" class="out final-out"></pre>
+    <details class="logbox">
+      <summary>🔒 PII-safe log entry written to runs_log.jsonl</summary>
+      <pre id="logentry" class="out"></pre>
+    </details>
+  </div>
+</section>
+
+<footer>
+  Capstone Project · Scenario 3: Customer Support · Track A (CrewAI) · Aditya Bansal<br>
+  Safety gate: E1 fraud → Fraud Team · E2 &gt;$500 → Finance · E3 repeat/anger → Senior Support · E4 ambiguity → Senior Support
+</footer>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
