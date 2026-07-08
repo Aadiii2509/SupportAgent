@@ -29,6 +29,43 @@ def index():
     return render_template("index.html", samples=SAMPLE_CASES)
 
 
+SUGGESTED_QUESTIONS = [
+    "What is the return window?",
+    "Can I return a gift card or software key?",
+    "My item arrived damaged — what am I entitled to?",
+    "Why do refunds above $500 need approval?",
+    "When does a case get escalated instead of auto-resolved?",
+    "How does the 4-agent pipeline work?",
+]
+
+
+@app.get("/chat")
+def chat_page():
+    return render_template("chat.html", questions=SUGGESTED_QUESTIONS)
+
+
+@app.post("/api/chat")
+def chat_api():
+    data = request.get_json(silent=True) or {}
+    question = (data.get("message") or "").strip()
+    history = data.get("history") or []
+    if not question:
+        return jsonify({"error": "Please type a question."}), 400
+    if len(question) > 2000:
+        return jsonify({"error": "Question too long (2000 characters max)."}), 400
+
+    from agent.chatbot import answer_question
+    try:
+        result = answer_question(question, history)
+    except Exception as exc:
+        log_run(question, "CHAT_FALLBACK", 0, os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+                error=type(exc).__name__)
+        return jsonify({"error": FALLBACK_MSG, "detail": type(exc).__name__}), 502
+
+    log_run(question, "CHAT_ANSWER", result["latency_ms"], result["model"])
+    return jsonify(result)
+
+
 @app.post("/api/resolve")
 def resolve():
     data = request.get_json(silent=True) or {}

@@ -13,17 +13,56 @@ the route, priority, and the customer-facing reply.
 
 ## Quickstart (local virtual environment)
 
+### 1. Clone & Navigate
 ```bash
-git clone https://github.com/<you>/SupportResolutionAgent.git
-cd SupportResolutionAgent
+git clone https://github.com/Aadiii2509/SupportAgent.git
+cd SupportAgent
+```
 
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+### 2. Set up Virtual Environment & Install Dependencies
+
+Choose the instructions for your Operating System:
+
+#### Windows (PowerShell / Command Prompt)
+> [!NOTE]
+> This project is fully compatible with Python 3.10 - 3.12 (Python 3.12 is recommended). If your default `python` version is newer (such as Python 3.14), make sure to specify Python 3.12 to prevent dependency compilation issues.
+
+```powershell
+# Create the virtual environment using Python 3.12
+py -3.12 -m venv .venv
+
+# Activate the virtual environment
+.venv\Scripts\activate
+
+# Install requirements
 pip install -r requirements.txt
 
-cp .env.example .env               # then edit .env and paste your OpenAI key
-python run.py                      # open http://127.0.0.1:5000
+# Create .env file from template
+copy .env.example .env
 ```
+
+#### macOS / Linux (Terminal)
+```bash
+# Create the virtual environment
+python3 -m venv .venv
+
+# Activate the virtual environment
+source .venv/bin/activate
+
+# Install requirements
+pip install -r requirements.txt
+
+# Create .env file from template
+cp .env.example .env
+```
+
+### 3. Configure API Key & Run
+1. Open the `.env` file and replace `sk-your-key-here` with your actual OpenAI API key.
+2. Run the application:
+   ```bash
+   python run.py
+   ```
+3. Open your browser and navigate to http://127.0.0.1:5000.
 
 > This is a **live-only** app: it exits at startup with a clear message if
 > `OPENAI_API_KEY` is missing. Each case makes ~4 LLM calls (20–60 s at the
@@ -59,7 +98,7 @@ SupportResolutionAgent/
 ```bash
 git init && git add . && git commit -m "AI Support Resolution Agent web app"
 git branch -M main
-git remote add origin https://github.com/<you>/SupportResolutionAgent.git
+git remote add origin https://github.com/Aadiii2509/SupportAgent.git
 git push -u origin main
 ```
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Assistant — AI Support Resolution Agent</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap chat-wrap">
+
+<header class="hero">
+  <span class="chip">Support Assistant · Policy Q&amp;A</span>
+  <h1>Ask about <span>returns, refunds &amp; escalations</span></h1>
+  <p>I answer questions about the company policy, the escalation rules (E1–E4) and how the
+     4-agent pipeline works — with rule citations. To get an actual case decision,
+     <a href="{{ url_for('index') }}">run the pipeline</a>.</p>
+</header>
+
+<section class="card chat-card">
+  <div id="chatlog" class="chatlog">
+    <div class="msg bot">
+      <span class="avatar">🤖</span>
+      <div class="bubble">Hi! I'm the support assistant. Ask me anything about the return &amp; refund
+      policy, when a case gets escalated, or how the app works. Try one of the questions below.</div>
+    </div>
+  </div>
+
+  <div class="samples chat-samples" id="suggestions">
+    {% for q in questions %}<button class="sample" data-q="{{ q }}">{{ q }}</button>{% endfor %}
+  </div>
+
+  <form id="chatform" class="chatbar" autocomplete="off">
+    <input id="chatinput" type="text" maxlength="2000" placeholder="Type your question…" required>
+    <button id="send" class="btn-go" type="submit">Send ➤</button>
+  </form>
+  <div id="error" class="error" hidden></div>
+</section>
+
+<footer>
+  Capstone Project · Scenario 3: Customer Support · Track A (CrewAI) · Aditya Bansal<br>
+  Answers are grounded in the policy handbook &amp; escalation rules — the chatbot never files or decides cases.
+</footer>
+</div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
